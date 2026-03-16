@@ -1,0 +1,20 @@
+@if (cart.length === 0) {
+  <div>Ostukorv on tühi</div>
+} @else {
+  <div>Ostukorvis on {{cart.length}} erinevat eset</div>
+  <button>Tühjenda</button>
+  <br><br>
+  @for (cp of cart; track $index) {
+    <br>
+    <span>{{ cp.product.name }} </span>
+    <span>{{ cp.product.price }}€ </span>
+    <button (click)="decreaseQuantity($index)">-</button>
+    <span>{{ cp.quantity }}tk</span>
+    <button (click)="increaseQuantity($index)">+</button>
+    <span>{{ (cp.product.price * cp.quantity).toFixed(2) }}€</span>
+    <button (click)="removeProduct($index)">x</button>
+    <br>
+  }
+
+  <button (click)="order()">Telli</button>
+}
