@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  backendUrl: "RENDERIST_SAADUD"
+  backendUrl: "https://veebipood-02-2026.onrender.com"
 }
